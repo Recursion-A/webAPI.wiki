@@ -44,7 +44,28 @@ sudo systemctl restart nginx
 
 インスタンスの IPアドレス or DNS をブラウザに貼り付けると、上の画面が表示される。
 
-## 4. サーバーの設定
+## 4. サブドメインのDNS設定
+
+DNS プロバイダーの管理画面で以下のように設定を行う
+
+```
+# ドメイン設定
+タイプ： A
+サブドメイン：　　# 空欄
+値： EC2 インスタンスのパブリック IP アドレス or Elasticアドレス
+
+# フロントエンド用のサブドメイン
+タイプ： CNAME
+サブドメイン：　recursion-a
+値： ドメイン名
+
+# バックエンド用のサブドメイン
+タイプ： CNAME
+サブドメイン：　　recursion-a-api
+値： ドメイン名
+```
+
+## 5. サーバーの設定
 
 - ディレクトリの設定
 ```
@@ -95,7 +116,7 @@ lrwxrwxrwx 1 ubuntu ubuntu 28 Mar 11 06:54 プロジェクト名 -> /home/ubuntu
 ls -l /var/www/プロジェクト名/public/プロジェクト名/  # リポジトリ内のファイルが表示されているか確認
 ```
 
-## 5. Nginxの設定
+## 6. Nginxの設定
 
 - 設定ファイルの編集
 ```
@@ -159,7 +180,7 @@ sudo systemctl restart nginx
 
 ブラウザで サブドメイン名.ドメイン名 にアクセスしてindex.htmlが表示されるか確認
 
-## 6. HTTPS設定
+## 7. HTTPS設定
 
 - Certbotのインストール
 ```
